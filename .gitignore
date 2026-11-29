@@ -85,3 +85,5 @@ lab/**/brand/*.png
 lab/**/models/
 *.onnx
 *.npy
+lab/**/src/**/*.mov
+lab/**/out/*.png

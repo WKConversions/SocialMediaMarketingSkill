@@ -1,0 +1,1479 @@
+{
+ "about": [
+  "Edit this file, then run: edit_video.py INPUT --style STYLE --out DIR --plan THIS_FILE",
+  "wording: change a caption's text; its words stay as spoken (they are the timing source)",
+  "emphasis: class script or sans; script captions get the punch-in zoom and a hit sound",
+  "colour: follows the class (first script caption pink, the rest white); to force another colour on a caption set fill and fill_override: true",
+  "grouping: move word objects between captions; remove start from a changed caption to re-derive it",
+  "timing: start is seconds in the clip; a caption shows until the next caption starts",
+  "always enforced: every caption gets the shutter, script captions a hit, sans captions none; text case and colour follow the class; every caption is on screen for at least the style's grouping.min_frames frames; caption 1 appears late enough for its whole shutter (frame 2 or later at 30 fps: its first click comes ~52 ms before the biggest wave on the caption frame); when planning, the trim start moves back for that (see notes)",
+  "quality: how sure the transcript and its timing were when this plan was made; if that stopped the run, check the words and their times (or run again with --lang), then render with --plan (it is not checked again)"
+ ],
+ "style": "prime",
+ "language": "en",
+ "transcript": "In 1851, manufacturers gathered around in London's Crystal Palace to show their inventions. rather than explaining their inventions, they showcased it. As we all know, the hardest part of selling is showing the other what the true value is of your product. But have you ever tried motion design to make that value visible? Because the easier something is to understand, the easier it is to sell.",
+ "clip": {
+  "fps": 30,
+  "frames": 685,
+  "width": 1080,
+  "height": 1920,
+  "source": "edit-15 timeline"
+ },
+ "captions": [
+  {
+   "text": "in",
+   "class": "sans",
+   "fill": "white",
+   "start": 0.054,
+   "end": 0.264,
+   "frames_on_screen": 6,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.011,
+     "gain_db": -5.26,
+     "pan": 0.05
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "In",
+     "start": 0.087,
+     "end": 0.267,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "1851",
+   "class": "sans",
+   "fill": "white",
+   "start": 0.264,
+   "end": 1.674,
+   "frames_on_screen": 43,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0149,
+     "gain_db": -6.75,
+     "pan": -0.11
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "1851",
+     "start": 0.297,
+     "end": 1.407,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Manufacturers",
+   "class": "script",
+   "fill": "pink",
+   "start": 1.674,
+   "end": 2.404,
+   "frames_on_screen": 22,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0119,
+     "gain_db": -5.45,
+     "pan": -0.198
+    },
+    "hit": {
+     "role": "first",
+     "size": 1.0,
+     "tail": false,
+     "gain_db": -6.0
+    }
+   },
+   "words": [
+    {
+     "word": "manufacturers",
+     "start": 1.707,
+     "end": 2.407,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "gathered",
+   "class": "sans",
+   "fill": "white",
+   "start": 2.404,
+   "end": 2.804,
+   "frames_on_screen": 12,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9911,
+     "gain_db": -6.74,
+     "pan": -0.013
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "gathered",
+     "start": 2.437,
+     "end": 2.807,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "around",
+   "class": "sans",
+   "fill": "white",
+   "start": 2.804,
+   "end": 3.264,
+   "frames_on_screen": 13,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0002,
+     "gain_db": -6.39,
+     "pan": -0.098
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "around",
+     "start": 2.837,
+     "end": 3.267,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "in",
+   "class": "sans",
+   "fill": "white",
+   "start": 3.264,
+   "end": 3.544,
+   "frames_on_screen": 9,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0117,
+     "gain_db": -5.01,
+     "pan": 0.021
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "in",
+     "start": 3.297,
+     "end": 3.547,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "london's",
+   "class": "sans",
+   "fill": "white",
+   "start": 3.544,
+   "end": 4.064,
+   "frames_on_screen": 15,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9886,
+     "gain_db": -5.03,
+     "pan": 0.049
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "London's",
+     "start": 3.577,
+     "end": 4.067,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Crystal",
+   "class": "script",
+   "fill": "white",
+   "start": 4.064,
+   "end": 4.344,
+   "frames_on_screen": 9,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9818,
+     "gain_db": -5.97,
+     "pan": -0.136
+    },
+    "hit": {
+     "role": "middle",
+     "size": 0.85,
+     "tail": false,
+     "gain_db": -6.45
+    }
+   },
+   "words": [
+    {
+     "word": "Crystal",
+     "start": 4.097,
+     "end": 4.347,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "palace",
+   "class": "sans",
+   "fill": "white",
+   "start": 4.344,
+   "end": 4.664,
+   "frames_on_screen": 9,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9986,
+     "gain_db": -6.21,
+     "pan": -0.186
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "Palace",
+     "start": 4.377,
+     "end": 4.667,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "to",
+   "class": "sans",
+   "fill": "white",
+   "start": 4.664,
+   "end": 4.944,
+   "frames_on_screen": 9,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0006,
+     "gain_db": -5.93,
+     "pan": 0.167
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "to",
+     "start": 4.697,
+     "end": 4.947,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "show",
+   "class": "sans",
+   "fill": "white",
+   "start": 4.944,
+   "end": 5.184,
+   "frames_on_screen": 7,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9805,
+     "gain_db": -6.88,
+     "pan": -0.001
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "show",
+     "start": 4.977,
+     "end": 5.187,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "their",
+   "class": "sans",
+   "fill": "white",
+   "start": 5.184,
+   "end": 5.404,
+   "frames_on_screen": 7,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.988,
+     "gain_db": -5.77,
+     "pan": -0.123
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "their",
+     "start": 5.217,
+     "end": 5.407,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "inventions",
+   "class": "sans",
+   "fill": "white",
+   "start": 5.404,
+   "end": 6.294,
+   "frames_on_screen": 26,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0132,
+     "gain_db": -7.49,
+     "pan": -0.052
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "inventions",
+     "start": 5.437,
+     "end": 5.867,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "rather",
+   "class": "sans",
+   "fill": "white",
+   "start": 6.294,
+   "end": 6.544,
+   "frames_on_screen": 8,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0152,
+     "gain_db": -6.83,
+     "pan": -0.138
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "rather",
+     "start": 6.327,
+     "end": 6.547,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "than",
+   "class": "sans",
+   "fill": "white",
+   "start": 6.544,
+   "end": 6.844,
+   "frames_on_screen": 9,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0056,
+     "gain_db": -5.38,
+     "pan": 0.004
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "than",
+     "start": 6.577,
+     "end": 6.847,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Explaining",
+   "class": "script",
+   "fill": "white",
+   "start": 6.844,
+   "end": 7.304,
+   "frames_on_screen": 14,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0016,
+     "gain_db": -7.27,
+     "pan": 0.097
+    },
+    "hit": {
+     "role": "middle",
+     "size": 0.85,
+     "tail": false,
+     "gain_db": -6.45
+    }
+   },
+   "words": [
+    {
+     "word": "explaining",
+     "start": 6.877,
+     "end": 7.307,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "their",
+   "class": "sans",
+   "fill": "white",
+   "start": 7.304,
+   "end": 7.604,
+   "frames_on_screen": 9,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9945,
+     "gain_db": -5.32,
+     "pan": 0.003
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "their",
+     "start": 7.337,
+     "end": 7.607,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "inventions",
+   "class": "sans",
+   "fill": "white",
+   "start": 7.604,
+   "end": 8.49,
+   "frames_on_screen": 26,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9955,
+     "gain_db": -7.35,
+     "pan": 0.039
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "inventions",
+     "start": 7.637,
+     "end": 8.207,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "they",
+   "class": "sans",
+   "fill": "white",
+   "start": 8.49,
+   "end": 8.65,
+   "frames_on_screen": 5,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0127,
+     "gain_db": -7.12,
+     "pan": -0.071
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "they",
+     "start": 8.523,
+     "end": 8.653,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Showcased",
+   "class": "script",
+   "fill": "white",
+   "start": 8.65,
+   "end": 9.03,
+   "frames_on_screen": 11,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0036,
+     "gain_db": -5.05,
+     "pan": -0.048
+    },
+    "hit": {
+     "role": "middle",
+     "size": 0.85,
+     "tail": false,
+     "gain_db": -6.45
+    }
+   },
+   "words": [
+    {
+     "word": "showcased",
+     "start": 8.683,
+     "end": 9.033,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "it",
+   "class": "sans",
+   "fill": "white",
+   "start": 9.03,
+   "end": 9.384,
+   "frames_on_screen": 11,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0071,
+     "gain_db": -5.91,
+     "pan": 0.042
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "it",
+     "start": 9.063,
+     "end": 9.333,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "as we",
+   "class": "sans",
+   "fill": "white",
+   "start": 9.384,
+   "end": 9.864,
+   "frames_on_screen": 14,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.999,
+     "gain_db": -5.31,
+     "pan": -0.192
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "As",
+     "start": 9.417,
+     "end": 9.687,
+     "score": 1.0
+    },
+    {
+     "word": "we",
+     "start": 9.717,
+     "end": 9.867,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "all",
+   "class": "sans",
+   "fill": "white",
+   "start": 9.864,
+   "end": 10.004,
+   "frames_on_screen": 5,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9896,
+     "gain_db": -6.4,
+     "pan": -0.14
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "all",
+     "start": 9.897,
+     "end": 10.007,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "know",
+   "class": "sans",
+   "fill": "white",
+   "start": 10.004,
+   "end": 10.514,
+   "frames_on_screen": 15,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0187,
+     "gain_db": -7.26,
+     "pan": -0.039
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "know",
+     "start": 10.037,
+     "end": 10.307,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "the hardest",
+   "class": "sans",
+   "fill": "white",
+   "start": 10.514,
+   "end": 10.804,
+   "frames_on_screen": 9,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.992,
+     "gain_db": -5.82,
+     "pan": -0.114
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "the",
+     "start": 10.547,
+     "end": 10.607,
+     "score": 1.0
+    },
+    {
+     "word": "hardest",
+     "start": 10.637,
+     "end": 10.807,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "part of",
+   "class": "sans",
+   "fill": "white",
+   "start": 10.804,
+   "end": 11.224,
+   "frames_on_screen": 12,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9853,
+     "gain_db": -5.84,
+     "pan": 0.15
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "part",
+     "start": 10.837,
+     "end": 11.107,
+     "score": 1.0
+    },
+    {
+     "word": "of",
+     "start": 11.137,
+     "end": 11.227,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Selling",
+   "class": "script",
+   "fill": "white",
+   "start": 11.224,
+   "end": 11.564,
+   "frames_on_screen": 10,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0162,
+     "gain_db": -5.14,
+     "pan": 0.138
+    },
+    "hit": {
+     "role": "middle",
+     "size": 0.85,
+     "tail": false,
+     "gain_db": -6.45
+    }
+   },
+   "words": [
+    {
+     "word": "selling",
+     "start": 11.257,
+     "end": 11.567,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "is",
+   "class": "sans",
+   "fill": "white",
+   "start": 11.564,
+   "end": 11.884,
+   "frames_on_screen": 10,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9877,
+     "gain_db": -7.14,
+     "pan": 0.028
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "is",
+     "start": 11.597,
+     "end": 11.887,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "showing",
+   "class": "sans",
+   "fill": "white",
+   "start": 11.884,
+   "end": 12.284,
+   "frames_on_screen": 12,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9872,
+     "gain_db": -6.12,
+     "pan": 0.171
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "showing",
+     "start": 11.917,
+     "end": 12.287,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "the",
+   "class": "sans",
+   "fill": "white",
+   "start": 12.284,
+   "end": 12.504,
+   "frames_on_screen": 7,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0028,
+     "gain_db": -5.9,
+     "pan": 0.154
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "the",
+     "start": 12.317,
+     "end": 12.507,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "other",
+   "class": "sans",
+   "fill": "white",
+   "start": 12.504,
+   "end": 12.704,
+   "frames_on_screen": 6,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9896,
+     "gain_db": -6.47,
+     "pan": -0.049
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "other",
+     "start": 12.537,
+     "end": 12.707,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "what the",
+   "class": "sans",
+   "fill": "white",
+   "start": 12.704,
+   "end": 13.084,
+   "frames_on_screen": 11,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9987,
+     "gain_db": -5.31,
+     "pan": -0.185
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "what",
+     "start": 12.737,
+     "end": 12.947,
+     "score": 1.0
+    },
+    {
+     "word": "the",
+     "start": 12.977,
+     "end": 13.087,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "true",
+   "class": "sans",
+   "fill": "white",
+   "start": 13.084,
+   "end": 13.304,
+   "frames_on_screen": 7,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0101,
+     "gain_db": -6.69,
+     "pan": 0.019
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "true",
+     "start": 13.117,
+     "end": 13.307,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Value",
+   "class": "script",
+   "fill": "white",
+   "start": 13.304,
+   "end": 13.724,
+   "frames_on_screen": 12,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9812,
+     "gain_db": -6.57,
+     "pan": -0.19
+    },
+    "hit": {
+     "role": "middle",
+     "size": 0.85,
+     "tail": false,
+     "gain_db": -6.45
+    }
+   },
+   "words": [
+    {
+     "word": "value",
+     "start": 13.337,
+     "end": 13.727,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "is of your",
+   "class": "sans",
+   "fill": "white",
+   "start": 13.724,
+   "end": 14.324,
+   "frames_on_screen": 18,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0063,
+     "gain_db": -5.08,
+     "pan": -0.151
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "is",
+     "start": 13.757,
+     "end": 13.967,
+     "score": 1.0
+    },
+    {
+     "word": "of",
+     "start": 13.997,
+     "end": 14.107,
+     "score": 1.0
+    },
+    {
+     "word": "your",
+     "start": 14.137,
+     "end": 14.327,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "product",
+   "class": "sans",
+   "fill": "white",
+   "start": 14.324,
+   "end": 14.79,
+   "frames_on_screen": 14,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0149,
+     "gain_db": -6.19,
+     "pan": -0.029
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "product",
+     "start": 14.357,
+     "end": 14.647,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "but have you",
+   "class": "sans",
+   "fill": "white",
+   "start": 14.79,
+   "end": 15.25,
+   "frames_on_screen": 14,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0073,
+     "gain_db": -6.02,
+     "pan": -0.062
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "But",
+     "start": 14.823,
+     "end": 14.993,
+     "score": 1.0
+    },
+    {
+     "word": "have",
+     "start": 15.023,
+     "end": 15.113,
+     "score": 1.0
+    },
+    {
+     "word": "you",
+     "start": 15.143,
+     "end": 15.253,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "ever",
+   "class": "sans",
+   "fill": "white",
+   "start": 15.25,
+   "end": 15.43,
+   "frames_on_screen": 5,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0106,
+     "gain_db": -6.2,
+     "pan": -0.058
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "ever",
+     "start": 15.283,
+     "end": 15.433,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "tried",
+   "class": "sans",
+   "fill": "white",
+   "start": 15.43,
+   "end": 15.69,
+   "frames_on_screen": 8,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0173,
+     "gain_db": -7.12,
+     "pan": 0.164
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "tried",
+     "start": 15.463,
+     "end": 15.693,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "motion",
+   "class": "sans",
+   "fill": "white",
+   "start": 15.69,
+   "end": 16.03,
+   "frames_on_screen": 10,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0124,
+     "gain_db": -5.62,
+     "pan": -0.198
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "motion",
+     "start": 15.723,
+     "end": 16.033,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "design",
+   "class": "sans",
+   "fill": "white",
+   "start": 16.03,
+   "end": 16.41,
+   "frames_on_screen": 12,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0126,
+     "gain_db": -6.45,
+     "pan": -0.145
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "design",
+     "start": 16.063,
+     "end": 16.413,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "to",
+   "class": "sans",
+   "fill": "white",
+   "start": 16.41,
+   "end": 16.69,
+   "frames_on_screen": 8,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0117,
+     "gain_db": -5.93,
+     "pan": -0.194
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "to",
+     "start": 16.443,
+     "end": 16.693,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "make",
+   "class": "sans",
+   "fill": "white",
+   "start": 16.69,
+   "end": 16.89,
+   "frames_on_screen": 6,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9891,
+     "gain_db": -5.69,
+     "pan": 0.005
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "make",
+     "start": 16.723,
+     "end": 16.893,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "that",
+   "class": "sans",
+   "fill": "white",
+   "start": 16.89,
+   "end": 17.09,
+   "frames_on_screen": 6,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9872,
+     "gain_db": -6.59,
+     "pan": -0.121
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "that",
+     "start": 16.923,
+     "end": 17.093,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "value",
+   "class": "sans",
+   "fill": "white",
+   "start": 17.09,
+   "end": 17.53,
+   "frames_on_screen": 13,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0029,
+     "gain_db": -5.13,
+     "pan": -0.062
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "value",
+     "start": 17.123,
+     "end": 17.533,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Visible",
+   "class": "script",
+   "fill": "white",
+   "start": 17.53,
+   "end": 18.38,
+   "frames_on_screen": 26,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0181,
+     "gain_db": -6.82,
+     "pan": -0.064
+    },
+    "hit": {
+     "role": "middle",
+     "size": 0.85,
+     "tail": false,
+     "gain_db": -6.45
+    }
+   },
+   "words": [
+    {
+     "word": "visible",
+     "start": 17.563,
+     "end": 18.093,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "because",
+   "class": "sans",
+   "fill": "white",
+   "start": 18.38,
+   "end": 18.65,
+   "frames_on_screen": 8,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0006,
+     "gain_db": -5.05,
+     "pan": -0.022
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "Because",
+     "start": 18.413,
+     "end": 18.653,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "the",
+   "class": "sans",
+   "fill": "white",
+   "start": 18.65,
+   "end": 18.87,
+   "frames_on_screen": 7,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0097,
+     "gain_db": -5.26,
+     "pan": 0.008
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "the",
+     "start": 18.683,
+     "end": 18.873,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "easier",
+   "class": "sans",
+   "fill": "white",
+   "start": 18.87,
+   "end": 19.25,
+   "frames_on_screen": 11,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0151,
+     "gain_db": -6.43,
+     "pan": 0.032
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "easier",
+     "start": 18.903,
+     "end": 19.253,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "something",
+   "class": "sans",
+   "fill": "white",
+   "start": 19.25,
+   "end": 19.71,
+   "frames_on_screen": 14,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9827,
+     "gain_db": -5.19,
+     "pan": -0.035
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "something",
+     "start": 19.283,
+     "end": 19.713,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "is to",
+   "class": "sans",
+   "fill": "white",
+   "start": 19.71,
+   "end": 20.07,
+   "frames_on_screen": 11,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.018,
+     "gain_db": -6.2,
+     "pan": -0.028
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "is",
+     "start": 19.743,
+     "end": 19.893,
+     "score": 1.0
+    },
+    {
+     "word": "to",
+     "start": 19.923,
+     "end": 20.073,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Understand",
+   "class": "script",
+   "fill": "white",
+   "start": 20.07,
+   "end": 20.76,
+   "frames_on_screen": 20,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0071,
+     "gain_db": -5.48,
+     "pan": -0.1
+    },
+    "hit": {
+     "role": "middle",
+     "size": 0.85,
+     "tail": false,
+     "gain_db": -6.45
+    }
+   },
+   "words": [
+    {
+     "word": "understand",
+     "start": 20.103,
+     "end": 20.533,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "the",
+   "class": "sans",
+   "fill": "white",
+   "start": 20.76,
+   "end": 20.93,
+   "frames_on_screen": 5,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0189,
+     "gain_db": -5.93,
+     "pan": 0.087
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "the",
+     "start": 20.793,
+     "end": 20.933,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "easier",
+   "class": "sans",
+   "fill": "white",
+   "start": 20.93,
+   "end": 21.25,
+   "frames_on_screen": 10,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9881,
+     "gain_db": -6.5,
+     "pan": -0.067
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "easier",
+     "start": 20.963,
+     "end": 21.253,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "it is to",
+   "class": "sans",
+   "fill": "white",
+   "start": 21.25,
+   "end": 21.67,
+   "frames_on_screen": 13,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0166,
+     "gain_db": -6.97,
+     "pan": -0.18
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "it",
+     "start": 21.283,
+     "end": 21.373,
+     "score": 1.0
+    },
+    {
+     "word": "is",
+     "start": 21.403,
+     "end": 21.533,
+     "score": 1.0
+    },
+    {
+     "word": "to",
+     "start": 21.563,
+     "end": 21.673,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Sell",
+   "class": "script",
+   "fill": "white",
+   "start": 21.67,
+   "end": 22.833,
+   "frames_on_screen": 34,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0042,
+     "gain_db": -7.22,
+     "pan": 0.136
+    },
+    "hit": {
+     "role": "last",
+     "size": 1.25,
+     "tail": true,
+     "gain_db": -5.25
+    }
+   },
+   "words": [
+    {
+     "word": "sell",
+     "start": 21.703,
+     "end": 21.933,
+     "score": 1.0
+    }
+   ]
+  }
+ ]
+}
