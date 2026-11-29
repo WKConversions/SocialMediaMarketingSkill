@@ -1,0 +1,68 @@
+{
+ "note": "Frame IMG_7512 at 6.60 s (full-res 2160x3840 coordinates). The client's cheek hollows are there but the soft frontal light hides them: deepen the hollow under each cheekbone (along it, outer-top to the mouth corner), lift the cheekbones a little, and bring out the face's form with a band-pass (structure, not texture). The right hollow stops above the hand.",
+ "face": [
+  1050,
+  2075,
+  340,
+  270,
+  0
+ ],
+ "structure": 0.9,
+ "burn": [
+  {
+   "c": [
+    836,
+    2050
+   ],
+   "axes": [
+    118,
+    50
+   ],
+   "angle": 60,
+   "amount": 0.28,
+   "sigma": 34
+  },
+  {
+   "c": [
+    1376,
+    1995
+   ],
+   "axes": [
+    72,
+    38
+   ],
+   "angle": 124,
+   "amount": 0.24,
+   "sigma": 30,
+   "y_max": 2035
+  }
+ ],
+ "dodge": [
+  {
+   "c": [
+    868,
+    1905
+   ],
+   "axes": [
+    78,
+    28
+   ],
+   "angle": -15,
+   "amount": 0.08,
+   "sigma": 26
+  },
+  {
+   "c": [
+    1330,
+    1905
+   ],
+   "axes": [
+    72,
+    26
+   ],
+   "angle": 15,
+   "amount": 0.07,
+   "sigma": 26
+  }
+ ]
+}
