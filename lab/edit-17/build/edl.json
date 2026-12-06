@@ -58,11 +58,11 @@
   466,
   518
  ],
- "voice_gain_db": 0.6999999999999993,
- "music_gain_db": -13.4,
+ "voice_gain_db": 3.0,
+ "music_gain_db": -16.4,
  "master_lufs": -14.2,
  "voice_lufs": -15.0,
- "music_lufs": -21.7,
+ "music_lufs": -25.2,
  "shutters": [
   {
    "text": "what",

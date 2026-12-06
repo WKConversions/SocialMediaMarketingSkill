@@ -14,8 +14,11 @@ Logos: brand/google/logo.png, brand/airbnb/logo.png (Wikimedia Commons renders o
 Airbnb_Logo_Bélo.svg; not in git).
 Sound: voice -15 LUFS; the client's camera shutter ONLY on the first caption of each fragment (4 uses; client: no
 click on every word), no hits; a whoosh on the frame opening and closing, a soft click on each pop-in; the client's
-track (audio only) placed so its hit at 11.693 s lands on fragment 2's first frame; music automated ~7 dB under the
-voice, up in pauses and on the hit, fade over the last 1.2 s; master -14 LUFS through a latency-compensated limiter.
+track (audio only) placed so its hit at 11.693 s lands on fragment 2's first frame; music automated ~10 dB under the
+voice, up in pauses and on the hit, ducked further under any word it would crowd (each word >= 9 dB over it, K-weighted),
+fade over the last 1.2 s; a vocal rider lifts the quiet sentence tails first ("potential bookings" was inaudible);
+master -14 LUFS through a latency-compensated limiter.
+    venv-qc/bin/python -I build/edit.py --audio            ->  sound only, remuxed with the rendered build/tmp/video.mp4
 """
 import dataclasses, json, os, subprocess, sys
 import numpy as np, cv2
@@ -143,6 +146,42 @@ log(f"  T2 {T2:.3f} (song0 {SONG0:.3f})  google {POP_GOOGLE[0]:.2f}-{POP_GOOGLE[
 
 
 # ------------------------------------------------------------------------------------------------ 3. sound
+def kweight(x):
+    """BS.1770 K-weighting (pre-filter shelf + RLB high-pass) at 48 kHz: 'how loud it sounds', not raw RMS."""
+    from scipy.signal import lfilter
+    y = lfilter([1.53512485958697, -2.69169618940638, 1.19839281085285], [1.0, -1.69065929318241, 0.73248077421585], x)
+    return lfilter([1.0, -2.0, 1.0], [1.0, -1.99004745483398, 0.99007225036621], y)
+
+
+def level_db(x, win=0.1):
+    """K-weighted level per 10 ms hop over a centred window (dB); stereo: the mean power of the two channels."""
+    hop = SR // 100; n = len(x) // hop + 1
+    chans = [x] if x.ndim == 1 else [x[:, c] for c in range(x.shape[1])]
+    e = np.mean([(np.pad(kweight(c), (0, n * hop - len(c))) ** 2).reshape(n, hop).mean(1) for c in chans], 0)
+    k = max(1, int(round(win * 100))); e = np.convolve(e, np.ones(k) / k, "same")
+    return 10 * np.log10(e + 1e-12)
+
+
+def ride(voice, ratio=3.0, up=16.0, down=4.0):
+    """A vocal rider: quiet syllables and sentence tails (client: 'potential bookings' was inaudible) come up toward the
+    phrase level, the loudest come down a little; only inside words, so breaths and room tone in the gaps stay put."""
+    hop = SR // 100; L = level_db(voice); n = len(L); tt = np.arange(n) / 100
+    inw = np.zeros(n, bool)
+    for w in words: inw[(tt >= w["start"] - 0.03) & (tt <= w["end"] + 0.03)] = True
+    floor = np.percentile(L, 5); sp = inw & (L > floor + 12)
+    T = np.percentile(L[sp], 70)
+    want = np.where(sp, np.clip((T - L) * (1 - 1 / ratio), -down, up), np.nan)
+    idx = np.where(sp)[0]; near = idx[np.clip(np.searchsorted(idx, np.arange(n)), 0, len(idx) - 1)]
+    near2 = idx[np.clip(np.searchsorted(idx, np.arange(n)) - 1, 0, len(idx) - 1)]
+    pick = np.where(np.abs(near - np.arange(n)) < np.abs(near2 - np.arange(n)), near, near2)
+    want = np.where(sp, want, np.where(np.abs(pick - np.arange(n)) <= 8, want[pick], 0.0))   # gaps: hold 80 ms, then 0
+    from scipy.ndimage import minimum_filter1d
+    g = minimum_filter1d(want, 7, mode="nearest")                                   # look-ahead: down before a loud onset
+    h = np.hanning(11); g = np.convolve(g, h / h.sum(), "same")
+    log(f"  rider: target {T:.1f} dB (K), floor {floor:.1f}; gain {g[sp].min():+.1f} .. {g[sp].max():+.1f} dB")
+    return voice * (10 ** (np.interp(np.arange(len(voice)) / SR, tt, g) / 20)).astype(np.float32)
+
+
 def build_sound():
     log("sound ...")
     voice = np.zeros(int(round(N / FPS * SR)), np.float32)
@@ -155,6 +194,7 @@ def build_sound():
         fi, fo = int(0.005 * SR), int(0.03 * SR)
         x[:fi] *= np.linspace(0, 1, fi) ** 2; x[-fo:] *= np.linspace(1, 0, fo) ** 2
         i0 = int(round(t0 / FPS * SR)); voice[i0:i0 + m] = x
+    voice = ride(voice)
     g_voice = -15.0 - lufs(np.stack([voice, voice], 1))
     voice *= 10 ** (g_voice / 20)
     log(f"  voice gain {g_voice:+.1f} dB")
@@ -189,13 +229,13 @@ def build_sound():
     mus = song[i0:i0 + n_s].copy(); mus = np.pad(mus, ((0, n_s - len(mus)), (0, 0)))
     fin_n = int(0.3 * SR); mus[:fin_n] *= (0.5 - 0.5 * np.cos(np.pi * np.arange(fin_n) / fin_n))[:, None]
     ih = int(round(SONG_HIT * SR))
-    g_mus = (-15.0 - 7.0) - lufs(song[ih:ih + (n_s - int(round(T2 * SR)))])
+    g_mus = (-15.0 - 10.0) - lufs(song[ih:ih + (n_s - int(round(T2 * SR)))])   # client: voice louder (was 7 dB under)
     hop = SR // 100; n10 = n_s // hop + 1; tt = np.arange(n10) / 100
     vr = np.pad(voice, (0, n10 * hop - n_s))[:n10 * hop].reshape(n10, hop)
     vdb = 20 * np.log10(np.sqrt((vr ** 2).mean(1)) + 1e-9); act = (vdb > vdb.max() - 32).astype(float)
     sm = np.zeros(n10); a_att, a_rel = 1 - np.exp(-1 / 3), 1 - np.exp(-1 / 30)
     for i in range(1, n10): sm[i] = sm[i - 1] + (act[i] - sm[i - 1]) * (a_att if act[i] > sm[i - 1] else a_rel)
-    auto = 2.5 * (1 - sm)                                        # up in the pauses (gentle duck under the voice)
+    auto = 3.0 * (1 - sm)                                        # up in the pauses (gentle duck under the voice)
 
     def bump(t0, t1, db, r=0.3):
         up = np.clip((tt - (t0 - r)) / r, 0, 1); dn = np.clip(((t1 + r) - tt) / r, 0, 1)
@@ -203,6 +243,22 @@ def build_sound():
 
     t_end = max(w["end"] for w in words)
     auto += bump(T2 - 0.01, T2 + 0.30, 3.0, r=0.06) + bump(t_end + 0.1, N / FPS + 1, 3.0)
+    # every word at least 9 dB (K-weighted) over the music under it: duck further where it is not (at most 6 dB)
+    Lv, Lm = level_db(voice), level_db(mus)
+    duck = np.zeros(n10)
+    for w in words:
+        sel = (tt >= w["start"]) & (tt <= max(w["end"], w["start"] + 0.12))
+        v_w = np.percentile(Lv[sel], 80); m_w = 10 * np.log10(np.mean(10 ** ((Lm[sel] + g_mus + auto[sel]) / 10)))
+        d = float(np.clip(9.0 - (v_w - m_w), 0, 6))
+        if d > 0: duck[(tt >= w["start"] - 0.06) & (tt <= w["end"] + 0.06)] = np.maximum(duck[(tt >= w["start"] - 0.06) & (tt <= w["end"] + 0.06)], d)
+    from scipy.ndimage import maximum_filter1d
+    hd = np.hanning(21); duck = np.convolve(maximum_filter1d(duck, 11), hd / hd.sum(), "same")
+    auto -= duck
+    margins = []
+    for w in words:
+        sel = (tt >= w["start"]) & (tt <= max(w["end"], w["start"] + 0.12))
+        margins.append((np.percentile(Lv[sel], 80) - 10 * np.log10(np.mean(10 ** ((Lm[sel] + g_mus + auto[sel]) / 10))), w["word"], w["start"]))
+    log("  voice over music (K, dB), lowest words: " + ", ".join(f"{wd} {m:.1f}" for m, wd, _ in sorted(margins)[:6]))
     gain = 10 ** ((g_mus + np.interp(np.arange(n_s) / SR, tt, auto)) / 20)
     tf = np.arange(n_s) / SR; fade0 = N / FPS - 1.2
     gain *= np.where(tf < fade0, 1.0, 0.5 + 0.5 * np.cos(np.pi * np.clip((tf - fade0) / 1.2, 0, 1)))
@@ -385,18 +441,21 @@ if STILLS:
     sys.exit(0)
 
 info = build_sound()
-enc = subprocess.Popen(["ffmpeg", "-v", "error", "-nostdin", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an",
+if "--audio" in sys.argv:                                        # sound only: keep the rendered picture (build/tmp/video.mp4)
+    log("audio only: picture reused")
+else:
+  enc = subprocess.Popen(["ffmpeg", "-v", "error", "-nostdin", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an",
                         "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "16", "-preset", "medium",
                         "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
                         "-movflags", "+faststart", f"{E}/build/tmp/video.mp4"], stdin=subprocess.PIPE)
-k = 0
-for (c, f, s0, n, crop, rs), t0 in zip(SEGS, TL0):
-    for fr in reader(f, s0, n, crop, rs):
-        enc.stdin.write(np.ascontiguousarray(compose(k, fr)).tobytes()); k += 1
-    log(f"  frames {k}/{N}")
-black = np.zeros((H, W, 3), np.uint8).tobytes()
-while k < N: enc.stdin.write(black); k += 1
-enc.stdin.close(); enc.wait()
+  k = 0
+  for (c, f, s0, n, crop, rs), t0 in zip(SEGS, TL0):
+      for fr in reader(f, s0, n, crop, rs):
+          enc.stdin.write(np.ascontiguousarray(compose(k, fr)).tobytes()); k += 1
+      log(f"  frames {k}/{N}")
+  black = np.zeros((H, W, 3), np.uint8).tobytes()
+  while k < N: enc.stdin.write(black); k += 1
+  enc.stdin.close(); enc.wait()
 dst = f"{E}/out/airbnb_seo_FINAL.mp4"
 subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", f"{E}/build/tmp/video.mp4", "-i", f"{E}/build/tmp/final.wav", "-map", "0:v", "-map", "1:a",
                 "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", dst], check=True)
