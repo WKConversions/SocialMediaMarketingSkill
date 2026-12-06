@@ -1,0 +1,1099 @@
+{
+ "about": [
+  "Edit this file, then run: edit_video.py INPUT --style STYLE --out DIR --plan THIS_FILE",
+  "wording: change a caption's text; its words stay as spoken (they are the timing source)",
+  "emphasis: class script or sans; script captions get the punch-in zoom and a hit sound",
+  "colour: follows the class (first script caption pink, the rest white); to force another colour on a caption set fill and fill_override: true",
+  "grouping: move word objects between captions; remove start from a changed caption to re-derive it",
+  "timing: start is seconds in the clip; a caption shows until the next caption starts",
+  "always enforced: every caption gets the shutter, script captions a hit, sans captions none; text case and colour follow the class; every caption is on screen for at least the style's grouping.min_frames frames; caption 1 appears late enough for its whole shutter (frame 2 or later at 30 fps: its first click comes ~52 ms before the biggest wave on the caption frame); when planning, the trim start moves back for that (see notes)",
+  "quality: how sure the transcript and its timing were when this plan was made; if that stopped the run, check the words and their times (or run again with --lang), then render with --plan (it is not checked again)"
+ ],
+ "style": "prime",
+ "language": "en",
+ "transcript": "What happens when millions of Google searches become your sales funnel? Airbnb leveraged SEO and location -specific landing pages to turn search intent into potential bookings. A strategy designed to improve conversions, reduce CAC and improve ROI. Want to apply it yourself? Comment leverage down below.",
+ "clip": {
+  "fps": 30,
+  "frames": 580,
+  "width": 1080,
+  "height": 1920,
+  "source": "edit-17 timeline"
+ },
+ "captions": [
+  {
+   "text": "what",
+   "class": "sans",
+   "fill": "white",
+   "start": 0.107,
+   "end": 0.537,
+   "frames_on_screen": 13,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.011,
+     "gain_db": -5.26,
+     "pan": 0.05
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "What",
+     "start": 0.14,
+     "end": 0.54,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "happens",
+   "class": "sans",
+   "fill": "white",
+   "start": 0.537,
+   "end": 0.877,
+   "frames_on_screen": 10,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0149,
+     "gain_db": -6.75,
+     "pan": -0.11
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "happens",
+     "start": 0.57,
+     "end": 0.88,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "when",
+   "class": "sans",
+   "fill": "white",
+   "start": 0.877,
+   "end": 1.137,
+   "frames_on_screen": 8,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0119,
+     "gain_db": -5.45,
+     "pan": -0.198
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "when",
+     "start": 0.91,
+     "end": 1.14,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Millions",
+   "class": "script",
+   "fill": "pink",
+   "start": 1.137,
+   "end": 1.477,
+   "frames_on_screen": 10,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9911,
+     "gain_db": -6.74,
+     "pan": -0.013
+    },
+    "hit": {
+     "role": "first",
+     "size": 1.0,
+     "tail": false,
+     "gain_db": -6.0
+    }
+   },
+   "words": [
+    {
+     "word": "millions",
+     "start": 1.17,
+     "end": 1.48,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "of",
+   "class": "sans",
+   "fill": "white",
+   "start": 1.477,
+   "end": 1.777,
+   "frames_on_screen": 9,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0002,
+     "gain_db": -6.39,
+     "pan": -0.098
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "of",
+     "start": 1.51,
+     "end": 1.78,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "google",
+   "class": "sans",
+   "fill": "white",
+   "start": 1.777,
+   "end": 1.977,
+   "frames_on_screen": 6,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0117,
+     "gain_db": -5.01,
+     "pan": 0.021
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "Google",
+     "start": 1.81,
+     "end": 1.98,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "searches",
+   "class": "sans",
+   "fill": "white",
+   "start": 1.977,
+   "end": 2.357,
+   "frames_on_screen": 11,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9886,
+     "gain_db": -5.03,
+     "pan": 0.049
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "searches",
+     "start": 2.01,
+     "end": 2.36,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "become",
+   "class": "sans",
+   "fill": "white",
+   "start": 2.357,
+   "end": 2.797,
+   "frames_on_screen": 13,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9818,
+     "gain_db": -5.97,
+     "pan": -0.136
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "become",
+     "start": 2.39,
+     "end": 2.8,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "your",
+   "class": "sans",
+   "fill": "white",
+   "start": 2.797,
+   "end": 3.057,
+   "frames_on_screen": 8,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9986,
+     "gain_db": -6.21,
+     "pan": -0.186
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "your",
+     "start": 2.83,
+     "end": 3.06,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "sales",
+   "class": "sans",
+   "fill": "white",
+   "start": 3.057,
+   "end": 3.317,
+   "frames_on_screen": 8,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0006,
+     "gain_db": -5.93,
+     "pan": 0.167
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "sales",
+     "start": 3.09,
+     "end": 3.32,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Funnel",
+   "class": "script",
+   "fill": "white",
+   "start": 3.317,
+   "end": 3.757,
+   "frames_on_screen": 13,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9805,
+     "gain_db": -6.88,
+     "pan": -0.001
+    },
+    "hit": {
+     "role": "middle",
+     "size": 0.85,
+     "tail": false,
+     "gain_db": -6.45
+    }
+   },
+   "words": [
+    {
+     "word": "funnel",
+     "start": 3.35,
+     "end": 3.56,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Airbnb",
+   "class": "script",
+   "fill": "white",
+   "start": 3.757,
+   "end": 4.217,
+   "frames_on_screen": 14,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.988,
+     "gain_db": -5.77,
+     "pan": -0.123
+    },
+    "hit": {
+     "role": "middle",
+     "size": 0.85,
+     "tail": false,
+     "gain_db": -6.45
+    }
+   },
+   "words": [
+    {
+     "word": "Airbnb",
+     "start": 3.79,
+     "end": 4.22,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "leveraged",
+   "class": "sans",
+   "fill": "white",
+   "start": 4.217,
+   "end": 4.917,
+   "frames_on_screen": 21,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0132,
+     "gain_db": -7.49,
+     "pan": -0.052
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "leveraged",
+     "start": 4.25,
+     "end": 4.92,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "seo",
+   "class": "sans",
+   "fill": "white",
+   "start": 4.917,
+   "end": 5.377,
+   "frames_on_screen": 14,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0152,
+     "gain_db": -6.83,
+     "pan": -0.138
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "SEO",
+     "start": 4.95,
+     "end": 5.38,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "and",
+   "class": "sans",
+   "fill": "white",
+   "start": 5.377,
+   "end": 5.697,
+   "frames_on_screen": 9,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0056,
+     "gain_db": -5.38,
+     "pan": 0.004
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "and",
+     "start": 5.41,
+     "end": 5.7,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "location",
+   "class": "sans",
+   "fill": "white",
+   "start": 5.697,
+   "end": 6.077,
+   "frames_on_screen": 12,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0016,
+     "gain_db": -7.27,
+     "pan": 0.097
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "location",
+     "start": 5.73,
+     "end": 6.08,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "specific",
+   "class": "sans",
+   "fill": "white",
+   "start": 6.077,
+   "end": 6.677,
+   "frames_on_screen": 18,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9945,
+     "gain_db": -5.32,
+     "pan": 0.003
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "specific",
+     "start": 6.11,
+     "end": 6.68,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "landing",
+   "class": "sans",
+   "fill": "white",
+   "start": 6.677,
+   "end": 7.057,
+   "frames_on_screen": 11,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9955,
+     "gain_db": -7.35,
+     "pan": 0.039
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "landing",
+     "start": 6.71,
+     "end": 7.06,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "pages",
+   "class": "sans",
+   "fill": "white",
+   "start": 7.057,
+   "end": 7.707,
+   "frames_on_screen": 20,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0127,
+     "gain_db": -7.12,
+     "pan": -0.071
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "pages",
+     "start": 7.09,
+     "end": 7.48,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "to turn",
+   "class": "sans",
+   "fill": "white",
+   "start": 7.707,
+   "end": 8.077,
+   "frames_on_screen": 11,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0036,
+     "gain_db": -5.05,
+     "pan": -0.048
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "to",
+     "start": 7.74,
+     "end": 7.84,
+     "score": 1.0
+    },
+    {
+     "word": "turn",
+     "start": 7.87,
+     "end": 8.08,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "search",
+   "class": "sans",
+   "fill": "white",
+   "start": 8.077,
+   "end": 8.397,
+   "frames_on_screen": 9,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0071,
+     "gain_db": -5.91,
+     "pan": 0.042
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "search",
+     "start": 8.11,
+     "end": 8.4,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "intent",
+   "class": "sans",
+   "fill": "white",
+   "start": 8.397,
+   "end": 8.777,
+   "frames_on_screen": 12,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9896,
+     "gain_db": -6.4,
+     "pan": -0.14
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "intent",
+     "start": 8.43,
+     "end": 8.78,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "into",
+   "class": "sans",
+   "fill": "white",
+   "start": 8.777,
+   "end": 9.157,
+   "frames_on_screen": 11,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0187,
+     "gain_db": -7.26,
+     "pan": -0.039
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "into",
+     "start": 8.81,
+     "end": 9.16,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "potential",
+   "class": "sans",
+   "fill": "white",
+   "start": 9.157,
+   "end": 9.637,
+   "frames_on_screen": 15,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.992,
+     "gain_db": -5.82,
+     "pan": -0.114
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "potential",
+     "start": 9.19,
+     "end": 9.64,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Bookings",
+   "class": "script",
+   "fill": "white",
+   "start": 9.637,
+   "end": 10.247,
+   "frames_on_screen": 18,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9853,
+     "gain_db": -5.84,
+     "pan": 0.15
+    },
+    "hit": {
+     "role": "middle",
+     "size": 0.85,
+     "tail": false,
+     "gain_db": -6.45
+    }
+   },
+   "words": [
+    {
+     "word": "bookings",
+     "start": 9.67,
+     "end": 10.12,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "a strategy",
+   "class": "sans",
+   "fill": "white",
+   "start": 10.247,
+   "end": 10.897,
+   "frames_on_screen": 19,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0162,
+     "gain_db": -5.14,
+     "pan": 0.138
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "A",
+     "start": 10.28,
+     "end": 10.4,
+     "score": 1.0
+    },
+    {
+     "word": "strategy",
+     "start": 10.43,
+     "end": 10.9,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "designed",
+   "class": "sans",
+   "fill": "white",
+   "start": 10.897,
+   "end": 11.417,
+   "frames_on_screen": 16,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9877,
+     "gain_db": -7.14,
+     "pan": 0.028
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "designed",
+     "start": 10.93,
+     "end": 11.42,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "to",
+   "class": "sans",
+   "fill": "white",
+   "start": 11.417,
+   "end": 11.737,
+   "frames_on_screen": 10,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9872,
+     "gain_db": -6.12,
+     "pan": 0.171
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "to",
+     "start": 11.45,
+     "end": 11.74,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "improve",
+   "class": "sans",
+   "fill": "white",
+   "start": 11.737,
+   "end": 12.097,
+   "frames_on_screen": 10,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0028,
+     "gain_db": -5.9,
+     "pan": 0.154
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "improve",
+     "start": 11.77,
+     "end": 12.1,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "conversions",
+   "class": "sans",
+   "fill": "white",
+   "start": 12.097,
+   "end": 13.137,
+   "frames_on_screen": 32,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9896,
+     "gain_db": -6.47,
+     "pan": -0.049
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "conversions",
+     "start": 12.13,
+     "end": 12.8,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "reduce",
+   "class": "sans",
+   "fill": "white",
+   "start": 13.137,
+   "end": 13.537,
+   "frames_on_screen": 12,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9987,
+     "gain_db": -5.31,
+     "pan": -0.185
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "reduce",
+     "start": 13.17,
+     "end": 13.54,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "cac",
+   "class": "sans",
+   "fill": "white",
+   "start": 13.537,
+   "end": 14.077,
+   "frames_on_screen": 16,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0101,
+     "gain_db": -6.69,
+     "pan": 0.019
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "CAC",
+     "start": 13.57,
+     "end": 14.08,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "and",
+   "class": "sans",
+   "fill": "white",
+   "start": 14.077,
+   "end": 14.457,
+   "frames_on_screen": 11,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9812,
+     "gain_db": -6.57,
+     "pan": -0.19
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "and",
+     "start": 14.11,
+     "end": 14.46,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "improve",
+   "class": "sans",
+   "fill": "white",
+   "start": 14.457,
+   "end": 14.797,
+   "frames_on_screen": 10,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0063,
+     "gain_db": -5.08,
+     "pan": -0.151
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "improve",
+     "start": 14.49,
+     "end": 14.8,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "roi",
+   "class": "sans",
+   "fill": "white",
+   "start": 14.797,
+   "end": 15.6,
+   "frames_on_screen": 24,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0149,
+     "gain_db": -6.19,
+     "pan": -0.029
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "ROI",
+     "start": 14.83,
+     "end": 15.48,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "want",
+   "class": "sans",
+   "fill": "white",
+   "start": 15.6,
+   "end": 16.23,
+   "frames_on_screen": 19,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0073,
+     "gain_db": -6.02,
+     "pan": -0.062
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "Want",
+     "start": 15.633,
+     "end": 16.233,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "to",
+   "class": "sans",
+   "fill": "white",
+   "start": 16.23,
+   "end": 16.37,
+   "frames_on_screen": 5,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0106,
+     "gain_db": -6.2,
+     "pan": -0.058
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "to",
+     "start": 16.263,
+     "end": 16.373,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "apply it",
+   "class": "sans",
+   "fill": "white",
+   "start": 16.37,
+   "end": 16.71,
+   "frames_on_screen": 10,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0173,
+     "gain_db": -7.12,
+     "pan": 0.164
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "apply",
+     "start": 16.403,
+     "end": 16.613,
+     "score": 1.0
+    },
+    {
+     "word": "it",
+     "start": 16.643,
+     "end": 16.713,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "yourself",
+   "class": "sans",
+   "fill": "white",
+   "start": 16.71,
+   "end": 17.34,
+   "frames_on_screen": 19,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0124,
+     "gain_db": -5.62,
+     "pan": -0.198
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "yourself",
+     "start": 16.743,
+     "end": 17.033,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "comment",
+   "class": "sans",
+   "fill": "white",
+   "start": 17.34,
+   "end": 17.63,
+   "frames_on_screen": 8,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0126,
+     "gain_db": -6.45,
+     "pan": -0.145
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "Comment",
+     "start": 17.373,
+     "end": 17.633,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Leverage",
+   "class": "script",
+   "fill": "white",
+   "start": 17.63,
+   "end": 18.05,
+   "frames_on_screen": 13,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0117,
+     "gain_db": -5.93,
+     "pan": -0.194
+    },
+    "hit": {
+     "role": "last",
+     "size": 1.25,
+     "tail": true,
+     "gain_db": -5.25
+    }
+   },
+   "words": [
+    {
+     "word": "leverage",
+     "start": 17.663,
+     "end": 18.053,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "down",
+   "class": "sans",
+   "fill": "white",
+   "start": 18.05,
+   "end": 18.31,
+   "frames_on_screen": 8,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9891,
+     "gain_db": -5.69,
+     "pan": 0.005
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "down",
+     "start": 18.083,
+     "end": 18.313,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "below",
+   "class": "sans",
+   "fill": "white",
+   "start": 18.31,
+   "end": 19.333,
+   "frames_on_screen": 30,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9872,
+     "gain_db": -6.59,
+     "pan": -0.121
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "below",
+     "start": 18.343,
+     "end": 18.533,
+     "score": 1.0
+    }
+   ]
+  }
+ ]
+}

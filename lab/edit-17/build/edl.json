@@ -1,0 +1,88 @@
+{
+ "frames": 580,
+ "fps": 30,
+ "T2": 3.7,
+ "song0": 7.992999999999999,
+ "song_hit": 11.693,
+ "segments": [
+  {
+   "clip": "7640",
+   "src_start": 0.06,
+   "frames": 111,
+   "tl": 0
+  },
+  {
+   "clip": "7636",
+   "src_start": 0.5,
+   "frames": 195,
+   "tl": 111
+  },
+  {
+   "clip": "7637",
+   "src_start": 0.1,
+   "frames": 160,
+   "tl": 306
+  },
+  {
+   "clip": "7639",
+   "src_start": 0.0,
+   "frames": 52,
+   "tl": 466
+  },
+  {
+   "clip": "7639",
+   "src_start": 1.7333333333333334,
+   "frames": 47,
+   "tl": 518
+  }
+ ],
+ "google": [
+  1.8,
+  3.066666666666667
+ ],
+ "airbnb": [
+  3.7666666666666666,
+  5.4
+ ],
+ "chips": [
+  12.1,
+  13.566666666666666,
+  14.8
+ ],
+ "chips_out": 15.383333333333333,
+ "close": 18.493333333333332,
+ "neg": [
+  111,
+  112,
+  306,
+  466,
+  518
+ ],
+ "voice_gain_db": 0.6999999999999993,
+ "music_gain_db": -13.4,
+ "master_lufs": -14.2,
+ "voice_lufs": -15.0,
+ "music_lufs": -21.7,
+ "shutters": [
+  {
+   "text": "what",
+   "frame": 4,
+   "peak_sample": 6400
+  },
+  {
+   "text": "Airbnb",
+   "frame": 113,
+   "peak_sample": 180800
+  },
+  {
+   "text": "a strategy",
+   "frame": 308,
+   "peak_sample": 492800
+  },
+  {
+   "text": "want",
+   "frame": 468,
+   "peak_sample": 748800
+  }
+ ]
+}
