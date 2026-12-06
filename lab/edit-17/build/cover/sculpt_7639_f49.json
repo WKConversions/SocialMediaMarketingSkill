@@ -1,0 +1,12 @@
+{
+ "note": "Frame IMG_7639 frame 49 (1.63 s; 720x1280 source coordinates): the neutral, closed-mouth moment right after the client's pick (frame 45, mid-word), same pose with the coin. Client: no colour grade on the face, so no structure boost and no cheekbone dodges; only a soft shade under each cheekbone (outer-top to the mouth corner) for the hollow cheeks. The right one stops above the hand. Chin measured on the frame (head_box takes the hand for the shoulders).",
+ "px_scale": 0.333,
+ "chin": 755,
+ "face": [362, 615, 140, 175, 0],
+ "structure": 0.0,
+ "burn": [
+  {"c": [275, 648], "axes": [46, 20], "angle": 50, "amount": 0.2, "sigma": 13},
+  {"c": [451, 648], "axes": [44, 19], "angle": 130, "amount": 0.18, "sigma": 12, "y_max": 705}
+ ],
+ "dodge": []
+}
