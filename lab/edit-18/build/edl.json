@@ -76,8 +76,9 @@
   600
  ],
  "voice_gain_db": 11.2,
+ "voice_trim_db": -2.0,
  "music_gain_db": -14.4,
- "master_lufs": -14.1,
+ "master_lufs": -15.7,
  "voice_lufs": -15.0,
  "music_lufs": -22.9,
  "shutters": [

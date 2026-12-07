@@ -53,6 +53,7 @@ N = END_SPEECH + 15                                                  # 0.5 s of 
 T2 = TL0[1] / FPS                                                    # the method's first frame (s)
 SONG_HIT = 11.693                                                    # the track's hit (attack start, measured)
 SONG0 = SONG_HIT - T2                                                # song time at video t = 0
+VOICE_TRIM_DB = -2.0                                                 # client: voice 2 dB lower, nothing else changed
 os.makedirs(f"{E}/build/tmp", exist_ok=True); os.makedirs(f"{E}/out", exist_ok=True)
 log = lambda *a: print(*a, flush=True)
 
@@ -276,23 +277,27 @@ def build_sound():
     gain *= np.where(tf < fade0, 1.0, 0.5 + 0.5 * np.cos(np.pi * np.clip((tf - fade0) / 1.2, 0, 1)))
     mus *= gain[:, None].astype(np.float32)
     log(f"  music base gain {g_mus:+.1f} dB")
-    mix = np.stack([voice, voice], 1) + fx + mus
-    g_mix = -14.0 - lufs(mix)
+    mix_ref = np.stack([voice, voice], 1) + fx + mus             # the mix the master gain is set on (-14 LUFS)
+    g_mix = -14.0 - lufs(mix_ref)
 
-    def master(g):
+    def master(m, g):
         p = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-",
                             "-af", f"volume={g:.2f}dB,alimiter=limit=0.79:level=false:latency=1", "-f", "f32le", "-"],
-                           input=np.ascontiguousarray(mix, np.float32).tobytes(), capture_output=True, check=True)
+                           input=np.ascontiguousarray(m, np.float32).tobytes(), capture_output=True, check=True)
         return np.frombuffer(p.stdout, np.float32).reshape(-1, 2)
 
-    fin = master(g_mix); L = lufs(fin)
-    if abs(L + 14.0) > 0.3: fin = master(g_mix + (-14.0 - L)); L = lufs(fin)
+    L = lufs(master(mix_ref, g_mix))
+    if abs(L + 14.0) > 0.3: g_mix += -14.0 - L
+    # client: "my voice is too loud, just lower it by 2": the voice alone 2 dB down after everything is set; music,
+    # pops and the master gain stay exactly as delivered (so the master ends up below -14 LUFS)
+    vt = voice * 10 ** (VOICE_TRIM_DB / 20)
+    fin = master(np.stack([vt, vt], 1) + fx + mus, g_mix); L = lufs(fin)
     fin = np.pad(fin, ((0, max(0, n_s - len(fin))), (0, 0)))[:n_s]
     subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s16le", f"{E}/build/tmp/final.wav"],
                    input=np.ascontiguousarray(fin, np.float32).tobytes(), check=True)
     sv, smu = lufs(np.stack([voice, voice], 1)), lufs(mus[int(T2 * SR):])
     log(f"  master {L:.1f} LUFS; stems: voice {sv:.1f}, music {smu:.1f} LUFS (from the hit)")
-    return dict(voice_gain_db=g_voice, music_gain_db=g_mus, master_lufs=L, voice_lufs=sv, music_lufs=smu, shutters=shut)
+    return dict(voice_gain_db=g_voice, voice_trim_db=VOICE_TRIM_DB, music_gain_db=g_mus, master_lufs=L, voice_lufs=sv, music_lufs=smu, shutters=shut)
 
 
 # ------------------------------------------------------------------------------------------------ 4. picture: pop-ins
