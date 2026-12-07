@@ -1,0 +1,13 @@
+{
+ "note": "Client's pick: IMG_7654 frame 77 of the face sheet (n=76, 2.53 s; 720x1280 source coordinates), neutral, mouth closed, after 'consumption'. Rendered with lab/edit-17/build/cover_run.py (face kept as filmed: no relight, no neck shade). Only a soft shade under each cheekbone (outer-top to the mouth corner, following the head's ~9 deg tilt) for the hollow cheeks. Chin measured on the frame.",
+ "render": "venv-qc/bin/python -I ../edit-17/build/cover_run.py FRAME out/cover build/cover/sculpt_7654_f77.json --white 'How UPS eliminated' --red '100M miles a year'",
+ "px_scale": 0.333,
+ "chin": 900,
+ "face": [375, 700, 135, 205, 9],
+ "structure": 0.0,
+ "burn": [
+  {"c": [283, 772], "axes": [44, 19], "angle": 56, "amount": 0.2, "sigma": 13},
+  {"c": [461, 788], "axes": [42, 18], "angle": 138, "amount": 0.18, "sigma": 12}
+ ],
+ "dodge": []
+}

@@ -1,0 +1,1069 @@
+{
+ "about": [
+  "Edit this file, then run: edit_video.py INPUT --style STYLE --out DIR --plan THIS_FILE",
+  "wording: change a caption's text; its words stay as spoken (they are the timing source)",
+  "emphasis: class script or sans; script captions get the punch-in zoom and a hit sound",
+  "colour: follows the class (first script caption pink, the rest white); to force another colour on a caption set fill and fill_override: true",
+  "grouping: move word objects between captions; remove start from a changed caption to re-derive it",
+  "timing: start is seconds in the clip; a caption shows until the next caption starts",
+  "always enforced: every caption gets the shutter, script captions a hit, sans captions none; text case and colour follow the class; every caption is on screen for at least the style's grouping.min_frames frames; caption 1 appears late enough for its whole shutter (frame 2 or later at 30 fps: its first click comes ~52 ms before the biggest wave on the caption frame); when planning, the trim start moves back for that (see notes)",
+  "quality: how sure the transcript and its timing were when this plan was made; if that stopped the run, check the words and their times (or run again with --lang), then render with --plan (it is not checked again)"
+ ],
+ "style": "prime",
+ "language": "en",
+ "transcript": "how did UPS eliminate 100 million miles of driving annually? Through intelligent route optimization and automated decision-making. By optimizing operational workflows, UPS reduced fuel consumption, Improved operational KPIs. And lowered costs at scale. Want to leverage automation in your business? comment AUTOMATE down below.",
+ "clip": {
+  "fps": 30,
+  "frames": 654,
+  "width": 1080,
+  "height": 1920,
+  "source": "edit-18 timeline"
+ },
+ "captions": [
+  {
+   "text": "how did",
+   "class": "sans",
+   "fill": "white",
+   "start": 0.13,
+   "end": 0.49,
+   "frames_on_screen": 11,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.011,
+     "gain_db": -5.26,
+     "pan": 0.05
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "how",
+     "start": 0.163,
+     "end": 0.293,
+     "score": 1.0
+    },
+    {
+     "word": "did",
+     "start": 0.323,
+     "end": 0.493,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "ups",
+   "class": "sans",
+   "fill": "white",
+   "start": 0.49,
+   "end": 1.05,
+   "frames_on_screen": 17,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0149,
+     "gain_db": -6.75,
+     "pan": -0.11
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "UPS",
+     "start": 0.523,
+     "end": 1.053,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "eliminate",
+   "class": "sans",
+   "fill": "white",
+   "start": 1.05,
+   "end": 1.71,
+   "frames_on_screen": 20,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0119,
+     "gain_db": -5.45,
+     "pan": -0.198
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "eliminate",
+     "start": 1.083,
+     "end": 1.713,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "100",
+   "class": "sans",
+   "fill": "white",
+   "start": 1.71,
+   "end": 2.23,
+   "frames_on_screen": 15,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9911,
+     "gain_db": -6.74,
+     "pan": -0.013
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "100",
+     "start": 1.743,
+     "end": 2.233,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "million",
+   "class": "sans",
+   "fill": "white",
+   "start": 2.23,
+   "end": 2.67,
+   "frames_on_screen": 14,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0002,
+     "gain_db": -6.39,
+     "pan": -0.098
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "million",
+     "start": 2.263,
+     "end": 2.673,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Miles",
+   "class": "script",
+   "fill": "pink",
+   "start": 2.67,
+   "end": 3.05,
+   "frames_on_screen": 11,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0117,
+     "gain_db": -5.01,
+     "pan": 0.021
+    },
+    "hit": {
+     "role": "first",
+     "size": 1.0,
+     "tail": false,
+     "gain_db": -6.0
+    }
+   },
+   "words": [
+    {
+     "word": "miles",
+     "start": 2.703,
+     "end": 3.053,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "of",
+   "class": "sans",
+   "fill": "white",
+   "start": 3.05,
+   "end": 3.27,
+   "frames_on_screen": 7,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9886,
+     "gain_db": -5.03,
+     "pan": 0.049
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "of",
+     "start": 3.083,
+     "end": 3.273,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "driving",
+   "class": "sans",
+   "fill": "white",
+   "start": 3.27,
+   "end": 3.69,
+   "frames_on_screen": 12,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9818,
+     "gain_db": -5.97,
+     "pan": -0.136
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "driving",
+     "start": 3.303,
+     "end": 3.693,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "annually",
+   "class": "sans",
+   "fill": "white",
+   "start": 3.69,
+   "end": 4.337,
+   "frames_on_screen": 20,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9986,
+     "gain_db": -6.21,
+     "pan": -0.186
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "annually",
+     "start": 3.723,
+     "end": 4.093,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "through",
+   "class": "sans",
+   "fill": "white",
+   "start": 4.337,
+   "end": 4.677,
+   "frames_on_screen": 10,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0006,
+     "gain_db": -5.93,
+     "pan": 0.167
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "Through",
+     "start": 4.37,
+     "end": 4.68,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "intelligent",
+   "class": "sans",
+   "fill": "white",
+   "start": 4.677,
+   "end": 5.397,
+   "frames_on_screen": 21,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9805,
+     "gain_db": -6.88,
+     "pan": -0.001
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "intelligent",
+     "start": 4.71,
+     "end": 5.4,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "route",
+   "class": "sans",
+   "fill": "white",
+   "start": 5.397,
+   "end": 5.797,
+   "frames_on_screen": 12,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.988,
+     "gain_db": -5.77,
+     "pan": -0.123
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "route",
+     "start": 5.43,
+     "end": 5.8,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Optimization",
+   "class": "script",
+   "fill": "white",
+   "start": 5.797,
+   "end": 6.577,
+   "frames_on_screen": 24,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0132,
+     "gain_db": -7.49,
+     "pan": -0.052
+    },
+    "hit": {
+     "role": "middle",
+     "size": 0.85,
+     "tail": false,
+     "gain_db": -6.45
+    }
+   },
+   "words": [
+    {
+     "word": "optimization",
+     "start": 5.83,
+     "end": 6.58,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "and",
+   "class": "sans",
+   "fill": "white",
+   "start": 6.577,
+   "end": 6.877,
+   "frames_on_screen": 9,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0152,
+     "gain_db": -6.83,
+     "pan": -0.138
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "and",
+     "start": 6.61,
+     "end": 6.88,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "automated",
+   "class": "sans",
+   "fill": "white",
+   "start": 6.877,
+   "end": 7.487,
+   "frames_on_screen": 18,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0056,
+     "gain_db": -5.38,
+     "pan": 0.004
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "automated",
+     "start": 6.91,
+     "end": 7.38,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "decision-making",
+   "class": "sans",
+   "fill": "white",
+   "start": 7.487,
+   "end": 8.587,
+   "frames_on_screen": 33,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0016,
+     "gain_db": -7.27,
+     "pan": 0.097
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "decision-making",
+     "start": 7.52,
+     "end": 8.28,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "by",
+   "class": "sans",
+   "fill": "white",
+   "start": 8.587,
+   "end": 8.857,
+   "frames_on_screen": 8,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9945,
+     "gain_db": -5.32,
+     "pan": 0.003
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "By",
+     "start": 8.62,
+     "end": 8.86,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "optimizing",
+   "class": "sans",
+   "fill": "white",
+   "start": 8.857,
+   "end": 9.517,
+   "frames_on_screen": 20,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9955,
+     "gain_db": -7.35,
+     "pan": 0.039
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "optimizing",
+     "start": 8.89,
+     "end": 9.52,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "operational",
+   "class": "sans",
+   "fill": "white",
+   "start": 9.517,
+   "end": 10.277,
+   "frames_on_screen": 23,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0127,
+     "gain_db": -7.12,
+     "pan": -0.071
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "operational",
+     "start": 9.55,
+     "end": 10.28,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Workflows",
+   "class": "script",
+   "fill": "white",
+   "start": 10.277,
+   "end": 11.03,
+   "frames_on_screen": 22,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0036,
+     "gain_db": -5.05,
+     "pan": -0.048
+    },
+    "hit": {
+     "role": "middle",
+     "size": 0.85,
+     "tail": false,
+     "gain_db": -6.45
+    }
+   },
+   "words": [
+    {
+     "word": "workflows",
+     "start": 10.31,
+     "end": 10.82,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "ups",
+   "class": "sans",
+   "fill": "white",
+   "start": 11.03,
+   "end": 11.59,
+   "frames_on_screen": 17,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0071,
+     "gain_db": -5.91,
+     "pan": 0.042
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "UPS",
+     "start": 11.063,
+     "end": 11.593,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "reduced",
+   "class": "sans",
+   "fill": "white",
+   "start": 11.59,
+   "end": 12.17,
+   "frames_on_screen": 18,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9896,
+     "gain_db": -6.4,
+     "pan": -0.14
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "reduced",
+     "start": 11.623,
+     "end": 12.173,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "fuel",
+   "class": "sans",
+   "fill": "white",
+   "start": 12.17,
+   "end": 12.61,
+   "frames_on_screen": 13,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0187,
+     "gain_db": -7.26,
+     "pan": -0.039
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "fuel",
+     "start": 12.203,
+     "end": 12.613,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "consumption",
+   "class": "sans",
+   "fill": "white",
+   "start": 12.61,
+   "end": 13.45,
+   "frames_on_screen": 25,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.992,
+     "gain_db": -5.82,
+     "pan": -0.114
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "consumption",
+     "start": 12.643,
+     "end": 13.213,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "improved",
+   "class": "sans",
+   "fill": "white",
+   "start": 13.45,
+   "end": 13.95,
+   "frames_on_screen": 15,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9853,
+     "gain_db": -5.84,
+     "pan": 0.15
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "Improved",
+     "start": 13.483,
+     "end": 13.953,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "operational",
+   "class": "sans",
+   "fill": "white",
+   "start": 13.95,
+   "end": 14.63,
+   "frames_on_screen": 20,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0162,
+     "gain_db": -5.14,
+     "pan": 0.138
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "operational",
+     "start": 13.983,
+     "end": 14.633,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "kpis",
+   "class": "sans",
+   "fill": "white",
+   "start": 14.63,
+   "end": 15.68,
+   "frames_on_screen": 32,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9877,
+     "gain_db": -7.14,
+     "pan": 0.028
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "KPIs",
+     "start": 14.663,
+     "end": 15.433,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "and",
+   "class": "sans",
+   "fill": "white",
+   "start": 15.68,
+   "end": 15.95,
+   "frames_on_screen": 8,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9872,
+     "gain_db": -6.12,
+     "pan": 0.171
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "And",
+     "start": 15.713,
+     "end": 15.953,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "lowered",
+   "class": "sans",
+   "fill": "white",
+   "start": 15.95,
+   "end": 16.25,
+   "frames_on_screen": 9,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0028,
+     "gain_db": -5.9,
+     "pan": 0.154
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "lowered",
+     "start": 15.983,
+     "end": 16.253,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "costs",
+   "class": "sans",
+   "fill": "white",
+   "start": 16.25,
+   "end": 16.83,
+   "frames_on_screen": 17,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9896,
+     "gain_db": -6.47,
+     "pan": -0.049
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "costs",
+     "start": 16.283,
+     "end": 16.833,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "at",
+   "class": "sans",
+   "fill": "white",
+   "start": 16.83,
+   "end": 17.19,
+   "frames_on_screen": 11,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9987,
+     "gain_db": -5.31,
+     "pan": -0.185
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "at",
+     "start": 16.863,
+     "end": 17.193,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Scale",
+   "class": "script",
+   "fill": "white",
+   "start": 17.19,
+   "end": 17.754,
+   "frames_on_screen": 17,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0101,
+     "gain_db": -6.69,
+     "pan": 0.019
+    },
+    "hit": {
+     "role": "middle",
+     "size": 0.85,
+     "tail": false,
+     "gain_db": -6.45
+    }
+   },
+   "words": [
+    {
+     "word": "scale",
+     "start": 17.223,
+     "end": 17.513,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "want",
+   "class": "sans",
+   "fill": "white",
+   "start": 17.754,
+   "end": 18.004,
+   "frames_on_screen": 8,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9812,
+     "gain_db": -6.57,
+     "pan": -0.19
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "Want",
+     "start": 17.787,
+     "end": 18.007,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "to",
+   "class": "sans",
+   "fill": "white",
+   "start": 18.004,
+   "end": 18.204,
+   "frames_on_screen": 6,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0063,
+     "gain_db": -5.08,
+     "pan": -0.151
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "to",
+     "start": 18.037,
+     "end": 18.207,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "leverage",
+   "class": "sans",
+   "fill": "white",
+   "start": 18.204,
+   "end": 18.564,
+   "frames_on_screen": 10,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0149,
+     "gain_db": -6.19,
+     "pan": -0.029
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "leverage",
+     "start": 18.237,
+     "end": 18.567,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "automation",
+   "class": "sans",
+   "fill": "white",
+   "start": 18.564,
+   "end": 19.164,
+   "frames_on_screen": 18,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0073,
+     "gain_db": -6.02,
+     "pan": -0.062
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "automation",
+     "start": 18.597,
+     "end": 19.167,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "in your",
+   "class": "sans",
+   "fill": "white",
+   "start": 19.164,
+   "end": 19.524,
+   "frames_on_screen": 11,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0106,
+     "gain_db": -6.2,
+     "pan": -0.058
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "in",
+     "start": 19.197,
+     "end": 19.347,
+     "score": 1.0
+    },
+    {
+     "word": "your",
+     "start": 19.377,
+     "end": 19.527,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "business",
+   "class": "sans",
+   "fill": "white",
+   "start": 19.524,
+   "end": 19.977,
+   "frames_on_screen": 14,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0173,
+     "gain_db": -7.12,
+     "pan": 0.164
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "business",
+     "start": 19.557,
+     "end": 19.807,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "comment",
+   "class": "sans",
+   "fill": "white",
+   "start": 19.977,
+   "end": 20.257,
+   "frames_on_screen": 8,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0124,
+     "gain_db": -5.62,
+     "pan": -0.198
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "comment",
+     "start": 20.01,
+     "end": 20.26,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Automate",
+   "class": "script",
+   "fill": "white",
+   "start": 20.257,
+   "end": 20.777,
+   "frames_on_screen": 16,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0126,
+     "gain_db": -6.45,
+     "pan": -0.145
+    },
+    "hit": {
+     "role": "last",
+     "size": 1.25,
+     "tail": true,
+     "gain_db": -5.25
+    }
+   },
+   "words": [
+    {
+     "word": "AUTOMATE",
+     "start": 20.29,
+     "end": 20.78,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "down",
+   "class": "sans",
+   "fill": "white",
+   "start": 20.777,
+   "end": 20.957,
+   "frames_on_screen": 5,
+   "sfx": {
+    "shutter": {
+     "pitch": 1.0117,
+     "gain_db": -5.93,
+     "pan": -0.194
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "down",
+     "start": 20.81,
+     "end": 20.96,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "text": "below",
+   "class": "sans",
+   "fill": "white",
+   "start": 20.957,
+   "end": 21.8,
+   "frames_on_screen": 25,
+   "sfx": {
+    "shutter": {
+     "pitch": 0.9891,
+     "gain_db": -5.69,
+     "pan": 0.005
+    },
+    "hit": null
+   },
+   "words": [
+    {
+     "word": "below",
+     "start": 20.99,
+     "end": 21.18,
+     "score": 1.0
+    }
+   ]
+  }
+ ]
+}

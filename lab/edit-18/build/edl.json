@@ -1,0 +1,105 @@
+{
+ "frames": 654,
+ "fps": 30,
+ "T2": 4.266666666666667,
+ "song0": 7.426333333333333,
+ "song_hit": 11.693,
+ "segments": [
+  {
+   "clip": "7651",
+   "src_start": 0.8,
+   "frames": 124,
+   "tl": 4
+  },
+  {
+   "clip": "7652",
+   "src_start": 0.16666666666666666,
+   "frames": 128,
+   "tl": 128
+  },
+  {
+   "clip": "7653",
+   "src_start": 0.23333333333333334,
+   "frames": 73,
+   "tl": 256
+  },
+  {
+   "clip": "7654",
+   "src_start": 0.13333333333333333,
+   "frames": 74,
+   "tl": 329
+  },
+  {
+   "clip": "7655",
+   "src_start": 0.0,
+   "frames": 65,
+   "tl": 403
+  },
+  {
+   "clip": "7656",
+   "src_start": 0.16666666666666666,
+   "frames": 63,
+   "tl": 468
+  },
+  {
+   "clip": "7657",
+   "src_start": 0.03333333333333333,
+   "frames": 69,
+   "tl": 531
+  },
+  {
+   "clip": "7658",
+   "src_start": 0.3,
+   "frames": 39,
+   "tl": 600
+  }
+ ],
+ "ups": [
+  0.5,
+  2.2333333333333334
+ ],
+ "chips": [
+  12.2,
+  14.633333333333333,
+  16.266666666666666
+ ],
+ "chips_out": 17.55,
+ "close": 20.96,
+ "neg": [
+  128,
+  129,
+  256,
+  329,
+  403,
+  468,
+  531,
+  600
+ ],
+ "voice_gain_db": 11.5,
+ "music_gain_db": -16.4,
+ "master_lufs": -14.1,
+ "voice_lufs": -15.0,
+ "music_lufs": -24.9,
+ "shutters": [
+  {
+   "text": "how did",
+   "frame": 4,
+   "peak_sample": 6400
+  },
+  {
+   "text": "through",
+   "frame": 131,
+   "peak_sample": 209600
+  },
+  {
+   "text": "by",
+   "frame": 258,
+   "peak_sample": 412800
+  },
+  {
+   "text": "want",
+   "frame": 533,
+   "peak_sample": 852800
+  }
+ ]
+}
