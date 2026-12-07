@@ -1,0 +1,9 @@
+{
+ "title": "Explainer video pops whoosh light pop (Mixkit #3005)",
+ "creator": "Mixkit / Envato (sound designer not named)",
+ "source_url": "https://mixkit.co/free-sound-effects/pop/ (item #3005)",
+ "download_url": "https://assets.mixkit.co/active_storage/sfx/3005/3005.wav",
+ "licence": "Mixkit Sound Effects Free License (https://mixkit.co/license/#sfxFree): free for commercial and non-commercial projects, including social media video posts and online marketing; not to be redistributed on its own. Full text kept in lab/marsops-03/sfx/_licence_pages/.",
+ "use": "edit-18: the sound of each pop-in (UPS logo, outcome chips), peak 30 ms after the pop starts, -13 dB peak (~8 dB under the voice). The wav stays local (not in git).",
+ "measured": "0.18 s; audible 12-151 ms; envelope peak 36 ms; spectral centroid 6.6 kHz; spectral flatness 0.42 (noisy, not tonal: no chime)"
+}

@@ -75,11 +75,11 @@
   531,
   600
  ],
- "voice_gain_db": 11.5,
- "music_gain_db": -16.4,
+ "voice_gain_db": 11.2,
+ "music_gain_db": -14.4,
  "master_lufs": -14.1,
  "voice_lufs": -15.0,
- "music_lufs": -24.9,
+ "music_lufs": -22.9,
  "shutters": [
   {
    "text": "how did",

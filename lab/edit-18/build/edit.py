@@ -14,11 +14,13 @@ in the lower third: the UPS logo on "UPS", three small outcome chips as they are
 down). Negative flash frames on the cuts; the jump cuts inside the results sentence and before "comment" alternate the
 view (gentle 1.08 crop); the frame closes again at the end so the reel loops.
 Logo: brand/ups/logo.png (Wikimedia Commons render of United_Parcel_Service_logo_2014.svg; not in git).
-Sound: a vocal rider lifts quiet syllables and sentence tails, voice -15 LUFS; the client's camera shutter ONLY on the
-first caption of each part (4 uses), no hits; a whoosh on the frame opening and closing, a soft click on each pop-in;
-the client's track (audio only, from edit-17) placed so its hit at 11.693 s lands on the method's first frame; music
-~10 dB under the voice, up in pauses and on the hit, ducked further under any word it would crowd (each word >= 9 dB
-over it, K-weighted), fade over the last 1.2 s; master -14 LUFS through a latency-compensated limiter.
+Sound: a gentle vocal rider (2:1) lifts quiet syllables and sentence tails, voice -15 LUFS; the client's camera
+shutter ONLY on the first caption of each part (4 uses), no hits; a whoosh on the frame opening and closing; each
+pop-in gets a light pop from a sound library (Mixkit #3005, sfx/mixkit-3005/source.json), ~8 dB under the voice; the
+client's track (audio only, from edit-17) placed so its hit at 11.693 s lands on the method's first frame; music ~8 dB
+under the voice (client: at 10 dB the voice was too dominant), up in pauses and on the hit, ducked a little more under
+any word it would crowd (each word >= 6 dB over it, K-weighted, at most 3 dB), fade over the last 1.2 s; master -14 LUFS
+through a latency-compensated limiter.
 """
 import dataclasses, json, os, subprocess, sys
 import numpy as np, cv2
@@ -203,7 +205,7 @@ def build_sound():
         fi, fo = int(0.005 * SR), int(0.03 * SR)
         x[:fi] *= np.linspace(0, 1, fi) ** 2; x[-fo:] *= np.linspace(1, 0, fo) ** 2
         i0 = int(round(t0 / FPS * SR)); voice[i0:i0 + m] = x
-    voice = ride(voice)
+    voice = ride(voice, ratio=2.0, up=10.0, down=3.0)                # gentler than edit-17 (client: voice too dominant)
     g_voice = -15.0 - lufs(np.stack([voice, voice], 1))
     voice *= 10 ** (g_voice / 20)
     log(f"  voice gain {g_voice:+.1f} dB")
@@ -230,7 +232,8 @@ def build_sound():
     WH_AIR = f"{M3}/mixkit-1489-air-woosh/mixkit-1489-air-woosh.wav"
     CLICK = f"{M3}/mixkit-2577-interface-device-click/mixkit-2577-interface-device-click.wav"
     add_fx(WH_FAST, 0.14, -17)                                   # the frame opens
-    for t in [POP_UPS[0], *CHIP_T]: add_fx(CLICK, t, -17, peak="onset")                  # pop-ins: a soft click
+    POP = f"{E}/sfx/mixkit-3005/mixkit-3005.wav"                    # Mixkit #3005 "Explainer video pops whoosh light pop"
+    for t in [POP_UPS[0], *CHIP_T]: add_fx(POP, t + 0.03, -13)       # pop-ins: a light, airy pop ~8 dB under the voice
     add_fx(WH_AIR, T_CLOSE + 0.30, -20)                          # the frame closes
 
     song = decode(f"{LAB}/edit-17/music/track.wav", 2)
@@ -238,7 +241,7 @@ def build_sound():
     mus = song[i0:i0 + n_s].copy(); mus = np.pad(mus, ((0, n_s - len(mus)), (0, 0)))
     fin_n = int(0.3 * SR); mus[:fin_n] *= (0.5 - 0.5 * np.cos(np.pi * np.arange(fin_n) / fin_n))[:, None]
     ih = int(round(SONG_HIT * SR))
-    g_mus = (-15.0 - 10.0) - lufs(song[ih:ih + (n_s - int(round(T2 * SR)))])   # client: voice louder (was 7 dB under)
+    g_mus = (-15.0 - 8.0) - lufs(song[ih:ih + (n_s - int(round(T2 * SR)))])    # client: voice too dominant at 10 dB under
     hop = SR // 100; n10 = n_s // hop + 1; tt = np.arange(n10) / 100
     vr = np.pad(voice, (0, n10 * hop - n_s))[:n10 * hop].reshape(n10, hop)
     vdb = 20 * np.log10(np.sqrt((vr ** 2).mean(1)) + 1e-9); act = (vdb > vdb.max() - 32).astype(float)
@@ -252,13 +255,13 @@ def build_sound():
 
     t_end = max(w["end"] for w in words)
     auto += bump(T2 - 0.01, T2 + 0.30, 3.0, r=0.06) + bump(t_end + 0.1, N / FPS + 1, 3.0)
-    # every word at least 9 dB (K-weighted) over the music under it: duck further where it is not (at most 6 dB)
+    # every word at least 6 dB (K-weighted) over the music under it: duck further where it is not (at most 3 dB)
     Lv, Lm = level_db(voice), level_db(mus)
     duck = np.zeros(n10)
     for w in words:
         sel = (tt >= w["start"]) & (tt <= max(w["end"], w["start"] + 0.12))
         v_w = np.percentile(Lv[sel], 80); m_w = 10 * np.log10(np.mean(10 ** ((Lm[sel] + g_mus + auto[sel]) / 10)))
-        d = float(np.clip(9.0 - (v_w - m_w), 0, 6))
+        d = float(np.clip(6.0 - (v_w - m_w), 0, 3))
         if d > 0: duck[(tt >= w["start"] - 0.06) & (tt <= w["end"] + 0.06)] = np.maximum(duck[(tt >= w["start"] - 0.06) & (tt <= w["end"] + 0.06)], d)
     from scipy.ndimage import maximum_filter1d
     hd = np.hanning(21); duck = np.convolve(maximum_filter1d(duck, 11), hd / hd.sum(), "same")

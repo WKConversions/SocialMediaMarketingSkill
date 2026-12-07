@@ -6,6 +6,9 @@ saturation change; no neck shade). The only touch is the SCULPT.json's soft shad
 only, for the hollow cheeks the client asked for). The SCULPT's "chin" replaces head_box's guess (the hand beside the
 chin widens the mask, so head_box put the chin at the mouth and the fade started across the face).
 SCULPT coordinates are source pixels; "px_scale" scales the blur radii (1.0 = a 2160 px wide frame, as edit-15).
+Optional SCULPT keys for the cut-out's edge: "mask_choke" (MinFilter size, default 5), "mask_blur" (default 3),
+"mask_gamma" (alpha exponent, default 2.0 = cover.py's tight edge); lower values keep more of the hair;
+"mask_guided" ([radius, eps]: a guided filter on the alpha with the frame as guide, so the edge follows the strands).
     venv-qc/bin/python -I build/cover_run.py FRAME.png OUT_DIR SCULPT.json --white "..." --red "..."
 """
 import json
@@ -18,9 +21,25 @@ sys.path.insert(0, "/home/user/SocialMediaMarketingSkill/lab/edit-14/build")
 import cover, seg                                           # noqa: E402
 
 
+def _guided(I, p, r, eps):
+    """He et al.'s guided filter: p (the alpha) takes on the edges of I (the frame's luminance) within radius r."""
+    box = lambda x: cv2.boxFilter(x, -1, (2 * r + 1, 2 * r + 1), normalize=True, borderType=cv2.BORDER_REFLECT)
+    mI, mp = box(I), box(p); a = (box(I * p) - mI * mp) / (box(I * I) - mI * mI + eps); b = mp - a * mI
+    return box(a) * I + box(b)
+
+
 def subject_mask(im):
-    m = seg.seg(np.asarray(im.convert("RGB"))[..., ::-1].copy(), lift=True)
-    mi = Image.fromarray((np.clip(m, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(3))
+    """BiRefNet alpha, choked (MinFilter) and softened as cover.py does; the SCULPT can loosen both ("mask_choke",
+    "mask_blur") to keep the hair's own outline (client, edit-18: the cut-out made the head too round)."""
+    bgr = np.asarray(im.convert("RGB"))[..., ::-1].copy()
+    m = seg.seg(bgr, lift=True)
+    if "mask_guided" in SPEC:                         # [radius px, eps]: the alpha follows the strands at the hair's edge
+        r, eps = SPEC["mask_guided"]
+        m = np.clip(_guided(cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255, m.astype(np.float32), int(r), eps), 0, 1)
+    mi = Image.fromarray((np.clip(m, 0, 1) * 255).astype(np.uint8))
+    choke = SPEC.get("mask_choke", 5)
+    if choke > 1: mi = mi.filter(ImageFilter.MinFilter(choke))
+    mi = mi.filter(ImageFilter.GaussianBlur(SPEC.get("mask_blur", 3)))
     return np.asarray(mi).astype(np.float32) / 255
 
 
@@ -52,7 +71,7 @@ def natural_canvas(x, args):
     mask = cover.subject_mask(Image.fromarray((x * 255).astype(np.uint8)))
     top, _, cx = cover.head_box(mask)
     chin = SPEC["chin"]
-    m = mask ** 2.0
+    m = mask ** SPEC.get("mask_gamma", 2.0)           # 2.0: tight edge (cover.py); lower keeps more of the hair's wisps
     hh, ww = x.shape[:2]
     gy, gx = np.mgrid[:hh, :ww].astype(np.float32)
     glow = np.exp(-(((gx - cx) / (0.55 * ww)) ** 2 + ((gy - top - 0.35 * (chin - top)) / (0.30 * hh)) ** 2))
